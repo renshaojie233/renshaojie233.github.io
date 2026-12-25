@@ -26,16 +26,19 @@ h1,h2,h3,strong {color:var(--ink)}
 h1,h2 {font-weight:400;line-height:1.2}
 h2 {font-size:24px;letter-spacing:-.015em}
 h3 {font-size:16.6px;font-weight:700;line-height:1.32}
-h1 {font-size:36px;letter-spacing:-.022em;display:flex;align-items:baseline;justify-content:center;gap:15px}
+.intro {display:grid;grid-template-columns:minmax(0,1fr) clamp(124px,16vw,148px);grid-template-areas:"name photo" "bio photo" "contact photo";align-items:center;column-gap:clamp(24px,5vw,48px)}
+.portrait {display:block;grid-area:photo;cursor:zoom-in}
+.portrait img {width:100%;height:auto}
+h1 {grid-area:name;font-size:36px;letter-spacing:-.022em;display:flex;align-items:baseline;justify-content:center;gap:15px}
 h1 b {font:inherit}
 h1 span {font:500 23px/1.28 "Kaiti SC","STKaiti","Songti SC",serif;letter-spacing:.06em}
-.bio {margin:16px 0 13px;text-wrap:pretty}
+.bio {grid-area:bio;margin:13px 0 11px;text-wrap:pretty}
 .bio p+p {margin-top:10px}
 .bio p:first-child {margin-top:0}
 .bio a,.contacts a>span,.resources :is(a,button),.section-head a,.publication-foot a {text-decoration:underline;text-decoration-color:#b2b2b2;text-decoration-thickness:1px}
 .bio a:hover,.contacts a:hover>span,.resources :is(a,button):hover,.section-head a:hover,.publication-foot a:hover {text-decoration-color:currentColor}
 .contacts,.resources {display:flex;align-items:center;flex-wrap:wrap;color:var(--ink)}
-.contacts {justify-content:center;gap:2px 0;font-size:15px}
+.contacts {grid-area:contact;justify-content:center;gap:2px 0;font-size:15px}
 .contacts>a,.mail,footer a,#copy-citation {display:inline-flex;align-items:center;gap:6px}
 .contacts>a:before {content:"/";color:#888;margin:0 9px 0 15px}
 .contacts .mail+a:before {margin-left:7px}
@@ -180,7 +183,8 @@ code {font:13px/1.7 "SFMono-Regular",Consolas,monospace}
 @media(max-width:625px){
  .wrap{width:90vw}
  .mast{height:35px}
- h1{flex-wrap:wrap;font-size:clamp(28px,7.6vw,34px);gap:4px 12px}
+ .intro{grid-template-columns:minmax(0,1fr) clamp(68px,19vw,86px);grid-template-areas:"name photo" "bio bio" "contact contact";column-gap:12px}
+ h1{flex-direction:column;align-items:flex-start;font-size:clamp(28px,7.6vw,34px);gap:4px}
  h1 span{font-size:21px}
  :root[lang=zh-CN] h1 span{font-size:28px}
  :root[lang=zh-CN] h1 b{font-size:21px}
@@ -243,6 +247,7 @@ code {font:13px/1.7 "SFMono-Regular",Consolas,monospace}
  .wrap{width:100%}
  .mast,.contacts,.preview-hint,.preview,.resources button,#demos,footer.wrap,dialog,.view-figure,#findings{display:none!important}
  .print-contact{display:block!important;grid-area:contact}
+ .intro{grid-template-columns:minmax(0,1fr) 96px;grid-template-areas:"name photo" "bio photo" "contact photo"}
  .bio,.print-contact{font-size:10.5pt}
  section+section{margin-top:16px}
  .institution{grid-template-columns:37px 1fr auto;gap:11px}
